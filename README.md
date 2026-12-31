@@ -47,7 +47,7 @@ Then `import ComputableInquiry`, or a single module. Version 0.1.0 is built with
 
 ## Scope
 
-A formal system is given by a set of sentences, a computable negation and a computable test of proofs. No language of arithmetic is defined. The incompleteness theorems assume that some sentences speak about halting programs in the required way. It is not proved that Peano arithmetic or another concrete theory has such sentences. Gödel’s second theorem is not covered.
+A formal system is given by a set of sentences, a computable negation and a computable test of proofs. No language of arithmetic is defined. The incompleteness theorems assume that some sentences speak about halting programs in the required way. It is not proved here that Peano arithmetic or another concrete theory has such sentences. [arithmetic-bridge](https://github.com/moenarch-research/arithmetic-bridge) proves it, and applies the theorems to Peano arithmetic. Gödel’s second theorem is not covered.
 
 `Σ₂`, `Π₂` and `Δ₂` are defined by quantifiers over a computable relation. The characterisation by an oracle for the halting problem, and the rest of the arithmetical hierarchy, are not covered.
 
