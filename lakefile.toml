@@ -1,0 +1,26 @@
+name = "ComputableInquiry"
+version = "0.1.0"
+description = "Verifiability, decidability in the limit, incompleteness and identification in the limit"
+keywords = ["computability", "incompleteness", "limit computability", "inductive inference", "identification in the limit"]
+homepage = "https://github.com/moenarch-research/computable-inquiry"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["ComputableInquiry"]
+testDriver = "ComputableInquiryTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "ComputableInquiry"
+
+[[lean_lib]]
+name = "ComputableInquiryTest"
+globs = ["ComputableInquiryTest.+"]
