@@ -90,6 +90,7 @@ theorem computablePred_iff_verifiable_and_refutable :
 
 /-! ### Closure properties -/
 
+/-- A property that is equivalent to a verifiable one is verifiable. -/
 theorem Verifiable.of_iff (hp : Verifiable p) (h : ∀ a, p a ↔ q a) : Verifiable q :=
   (funext fun a => propext (h a) : p = q) ▸ hp
 
@@ -284,6 +285,7 @@ theorem not_refutable_selfHalting : ¬ Refutable (· ∈ selfHalting) := by
   have := hc (encode c)
   simp [selfHalting] at this
 
+/-- **The halting problem**: no program decides which programs halt on their own number. -/
 theorem not_computablePred_selfHalting : ¬ ComputablePred (· ∈ selfHalting) := fun h =>
   not_refutable_selfHalting (computablePred_iff_verifiable_and_refutable.mp h).2
 

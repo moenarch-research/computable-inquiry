@@ -28,11 +28,13 @@ def leastBelow (p : ℕ → Bool) : ℕ → ℕ
   | 0 => 0
   | n + 1 => if leastBelow p n < n then leastBelow p n else if p n then n else n + 1
 
+/-- The search returns at most the bound. -/
 theorem leastBelow_le (p : ℕ → Bool) (n : ℕ) : leastBelow p n ≤ n := by
   induction n with
   | zero => exact le_rfl
   | succ n ih => rw [leastBelow]; split_ifs <;> omega
 
+/-- All numbers below the result fail the test. -/
 theorem eq_false_of_lt_leastBelow {p : ℕ → Bool} {n m : ℕ} (h : m < leastBelow p n) :
     p m = false := by
   induction n with
@@ -47,6 +49,7 @@ theorem eq_false_of_lt_leastBelow {p : ℕ → Bool} {n m : ℕ} (h : m < leastB
       · exact ih (by omega)
       · simpa using h₂
 
+/-- A result below the bound passes the test. -/
 theorem leastBelow_spec {p : ℕ → Bool} {n : ℕ} (h : leastBelow p n < n) :
     p (leastBelow p n) = true := by
   induction n with
@@ -58,6 +61,7 @@ theorem leastBelow_spec {p : ℕ → Bool} {n : ℕ} (h : leastBelow p n < n) :
     · exact h₂
     · omega
 
+/-- The result is below the bound iff some number below the bound passes the test. -/
 theorem leastBelow_lt_iff {p : ℕ → Bool} {n : ℕ} :
     leastBelow p n < n ↔ ∃ m < n, p m = true := by
   refine ⟨fun h => ⟨_, h, leastBelow_spec h⟩, fun ⟨m, hm, hp⟩ => ?_⟩
@@ -78,6 +82,7 @@ theorem leastBelow_eq {p : ℕ → Bool} {n m : ℕ} (hmn : m < n) (hm : p m = t
     rw [hlt _ (by omega)] at this
     exact absurd this (by simp)
 
+/-- The bounded search is computable, if the test is. -/
 theorem computable₂_leastBelow {p : α → ℕ → Bool} (hp : Computable₂ p) :
     Computable₂ fun a n => leastBelow (p a) n := by
   have hstep : Computable₂ fun (x : α × ℕ) (y : ℕ × ℕ) =>

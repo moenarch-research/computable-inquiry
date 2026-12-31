@@ -41,6 +41,14 @@ example : ∀ σ ∈ lists 3 4, (seenSoFar σ).Nodup ∧ ∀ x ∈ List.range 3,
 -- The learner agrees with removing repetitions from the reversed list.
 #guard (lists 5 6).all fun σ => seenSoFar σ == σ.reverse.dedup.reverse
 
+/-! ### Sequences that begin with a list -/
+
+/-- A sequence that begins with the list `σ` and goes on with 10, 11, 12, …: for all lists of at
+most three numbers below 3, the first members are those of `σ` followed by the others. -/
+example : ∀ k ≤ 3, ∀ σ ∈ lists 3 k, ∀ n ≤ 5,
+    firstData (startWith σ fun m => 10 + m) n = (σ ++ [10, 11, 12, 13, 14]).take n := by
+  decide
+
 /-! ### Identification by enumeration -/
 
 /-- The 16 languages over `{0, 1, 2, 3}`, listed by their characteristic numbers. -/
