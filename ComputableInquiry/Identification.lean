@@ -94,12 +94,14 @@ theorem mem_firstData {t : ℕ → D} {n : ℕ} {x : D} : x ∈ firstData t n �
 theorem firstData_succ (t : ℕ → D) (n : ℕ) : firstData t (n + 1) = firstData t n ++ [t n] := by
   simp [firstData, List.range_succ]
 
+/-- A learner settles on at most one guess. -/
 theorem ConvergesTo.unique {M : List D → H} {t : ℕ → D} {e e' : H} (h : ConvergesTo M t e)
     (h' : ConvergesTo M t e') : e = e' := by
   obtain ⟨N, hN⟩ := h
   obtain ⟨N', hN'⟩ := h'
   rw [← hN _ (le_max_left N N'), hN' _ (le_max_right N N')]
 
+/-- A part of an identifiable class is identifiable, by the same learner. -/
 theorem Identifiable.mono {W : H → Set α} {𝓛 𝓛' : Set (Set α)} (h : Identifiable W 𝓛)
     (hsub : 𝓛' ⊆ 𝓛) : Identifiable W 𝓛' :=
   let ⟨M, hM⟩ := h; ⟨M, fun L hL => hM L (hsub hL)⟩
@@ -399,6 +401,7 @@ theorem not_identifiable_of_superfinite [Countable α] {W : H → Set α} {𝓛 
 def seenSoFar [DecidableEq α] (σ : List α) : List α :=
   σ.foldl (fun l x => if x ∈ l then l else l ++ [x]) []
 
+/-- `seenSoFar σ` has the same members as `σ`. -/
 theorem mem_seenSoFar [DecidableEq α] {σ : List α} {x : α} : x ∈ seenSoFar σ ↔ x ∈ σ := by
   have key : ∀ (σ l : List α), x ∈ σ.foldl (fun l x => if x ∈ l then l else l ++ [x]) l ↔
       x ∈ l ∨ x ∈ σ := by
@@ -543,6 +546,7 @@ theorem refutable_of_computable_identifies [Primcodable H] {W : H → Set ℕ} {
       (Computable.const (M σ)))).of_eq fun z => ?_
     simp
 
+/-- Some program halts on its own number. -/
 theorem selfHalting_nonempty : selfHalting.Nonempty := by
   by_contra h
   rw [Set.not_nonempty_iff_eq_empty] at h

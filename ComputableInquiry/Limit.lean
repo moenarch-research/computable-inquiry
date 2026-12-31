@@ -76,12 +76,14 @@ theorem limitDecidable_of_computablePred (h : ComputablePred p) : LimitDecidable
   classical
   exact ⟨fun a _ => decide (p a), h.decide.comp Computable.fst, fun a => ⟨0, fun _ _ => by simp⟩⟩
 
+/-- The negation of a property that is decidable in the limit is decidable in the limit. -/
 theorem LimitDecidable.not (h : LimitDecidable p) : LimitDecidable fun a => ¬ p a := by
   obtain ⟨g, hg, h⟩ := h
   refine ⟨fun a n => !g a n, Primrec.not.to_comp.comp hg, fun a => ?_⟩
   obtain ⟨N, hN⟩ := h a
   exact ⟨N, fun n hn => by simp [← hN n hn]⟩
 
+/-- The conjunction of two properties that are decidable in the limit is decidable in the limit. -/
 theorem LimitDecidable.and (hp : LimitDecidable p) (hq : LimitDecidable q) :
     LimitDecidable fun a => p a ∧ q a := by
   obtain ⟨g, hg, h⟩ := hp
@@ -124,6 +126,7 @@ theorem Verifiable.limitDecidable (h : Verifiable p) : LimitDecidable p :=
 
 /-! ### The limit lemma -/
 
+/-- What is decidable in the limit is `Σ₂`. -/
 theorem LimitDecidable.isSigma₂ (h : LimitDecidable p) : IsSigma₂ p := by
   obtain ⟨g, hg, h⟩ := h
   refine ⟨fun x y => g x.1 (x.2 + y), hg.comp (Computable.fst.comp Computable.fst)
