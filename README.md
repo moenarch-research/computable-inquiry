@@ -4,6 +4,8 @@
 
 What can be decided, verified, refuted, or learned in the limit: Post’s theorem, incompleteness of formal systems, the limit lemma and Gold’s theorem, in Lean 4 on top of Mathlib.
 
+**[Tour with examples](https://moenarch-research.github.io/computable-inquiry/)** · [all definitions and theorems](https://moenarch-research.github.io/computable-inquiry/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -50,6 +52,16 @@ A formal system is given by a set of sentences, a computable negation and a comp
 `Σ₂`, `Π₂` and `Δ₂` are defined by quantifiers over a computable relation. The characterisation by an oracle for the halting problem, and the rest of the arithmetical hierarchy, are not covered.
 
 A learner is an arbitrary function on finite lists of examples. A text lists exactly the members of the language and has no pause symbol, so the empty language has no text. Identification means that the learner settles on one hypothesis. Behaviourally correct learning, partial learners and learners with a bounded number of changes are not covered. Texts are arbitrary sequences and need not be computable. The tell-tale condition is proved for arbitrary learners. Angluin’s theorem on computable learners, with an effective enumeration of the tell-tales, is not proved.
+
+## Related work
+
+* [cslib-community/cslib-frontier](https://github.com/cslib-community/cslib-frontier) treats identification in the limit in more depth: Gold’s theorem, the tell-tale condition, Angluin’s theorem for computable learners, which is missing here, pattern languages and informants. Part of it was ported from [linglib](https://github.com/linglib-community/linglib).
+* [joshlf/pnp](https://github.com/joshlf/pnp) has tell-tales, classes of finite thickness and bounds on changes of mind. [Zetetic-Dhruv/formal-learning-theory-kernel](https://github.com/Zetetic-Dhruv/formal-learning-theory-kernel) has Gold’s theorem.
+* [FormalizedFormalLogic/Foundation](https://github.com/FormalizedFormalLogic/Foundation) proves the incompleteness theorems for concrete theories of arithmetic. Here the systems are abstract, and what a theory must be able to express is an assumption.
+* [rdehaan/ArithmeticalHierarchy](https://github.com/rdehaan/ArithmeticalHierarchy) defines all levels of the arithmetical hierarchy and has complete sets for them, among them the programs that stop on every input. [tannerduve/computability](https://github.com/tannerduve/computability) is about computation with oracles.
+* Mathlib has recursively enumerable predicates, Post’s theorem and the halting problem.
+
+This library connects these subjects through the question what a computable inquiry can settle at once, in one direction, or in the limit.
 
 ## Checks
 
